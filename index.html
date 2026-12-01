@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BISTRO TORCH｜飲食店・ビストロ・居酒屋制作デモ</title>
+  <meta property="og:title" content="BISTRO TORCH｜飲食店・ビストロ・居酒屋向けWebサイト制作サンプル" />
+  <meta property="og:description" content="Instagram・グルメサイト予約と連携した、スマホで見やすい1ページ完結型の飲食店向けWebサイトサンプルです。" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1c1513;
+      --bg-base: #faf7f2;
+      --bg-surface: #ffffff;
+      --bg-warm: #f2ece1;
+      --ink-main: #25201c;
+      --ink-muted: #696057;
+      --accent: #6e3527;
+      --tabelog: #e67e22;
+      --gold: #c69f66;
+      --gold-light: #e6cca4;
+      --border: rgba(37, 32, 28, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
+    body {
+      font-family: "Noto Sans JP", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--ink-main);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 64px;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    .en { font-family: "Cormorant Garamond", serif; letter-spacing: 0.16em; }
+    .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+
+    .demo-banner {
+      background: #120d0c;
+      color: var(--gold-light);
+      font-size: 10px;
+      text-align: center;
+      padding: 6px 10px;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid rgba(198, 159, 102, 0.25);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(28, 21, 19, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(198, 159, 102, 0.2);
+      width: 100%;
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 54px;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .brand-main {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    .brand-sub {
+      font-size: 8.5px;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+    nav { display: flex; gap: 20px; }
+    nav a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #c69f66, #9e7844);
+      color: #191614;
+      text-decoration: none;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 3px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hero {
+      background: radial-gradient(circle at 80% 20%, #34211c 0%, var(--bg-dark) 68%);
+      color: #fff;
+      padding: 40px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      color: var(--gold-light);
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .hero-label::before {
+      content: "";
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(19px, 3.6vw, 35px);
+      font-weight: 400;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+      color: #fff;
+    }
+
+    .hero p {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 15px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4b17f, #a67f4c);
+      color: #191614;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(198, 159, 102, 0.25);
+    }
+
+    .btn-tabelog {
+      background: var(--tabelog);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(230, 204, 164, 0.45);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .hero-visual { width: 100%; }
+
+    .hero-img-frame {
+      padding: 6px;
+      border: 1px solid rgba(198, 159, 102, 0.35);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .hero-badge {
+      margin-top: 10px;
+      background: #271d1a;
+      border: 1px solid rgba(198, 159, 102, 0.35);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .hero-badge strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    section { padding: 60px 0; }
+
+    .section-head { text-align: center; margin-bottom: 30px; }
+    .section-head .en {
+      display: block;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .section-head h2 {
+      font-family: "Noto Serif JP", serif;
+      font-size: clamp(18px, 3vw, 25px);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .section-head .line {
+      width: 34px;
+      height: 1.5px;
+      background: var(--gold);
+      margin: 10px auto 0;
+    }
+
+    .concept-band {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 18px;
+      box-shadow: 0 4px 16px rgba(37, 32, 28, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .card-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 4px;
+    }
+
+    .card h3 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card p { font-size: 12.5px; color: var(--ink-muted); }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 6px 18px rgba(37, 32, 28, 0.08);
+      background: #e9e2da;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 22px 12px 10px;
+      background: linear-gradient(to top, rgba(28, 21, 19, 0.88), transparent);
+      color: #fff;
+      font-size: 11px;
+    }
+
+    .menu-band {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 24px 20px;
+      box-shadow: 0 6px 20px rgba(37, 32, 28, 0.04);
+    }
+
+    .menu-badge {
+      display: inline-block;
+      background: #f5e9e6;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .menu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-row:last-of-type { border-bottom: none; }
+
+    .menu-title {
+      font-family: "Noto Serif JP", serif;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .menu-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .menu-price {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 17px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .menu-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .menu-note { font-size: 11px; color: var(--ink-muted); }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 18px;
+      box-shadow: 0 4px 16px rgba(37, 32, 28, 0.04);
+    }
+
+    .info-card h3 {
+      font-family: "Noto Serif JP", serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    dl { font-size: 12.5px; }
+    dt { font-weight: 600; color: var(--accent); margin-top: 9px; font-size: 11.5px; }
+    dt:first-child { margin-top: 0; }
+    dd { color: var(--ink-main); }
+
+    .map-frame {
+      width: 100%;
+      height: 200px;
+      border: 0;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      padding: 9px 14px;
+      font-size: 11.5px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      color: rgba(255, 255, 255, 0.78);
+      padding: 32px 0;
+      font-size: 11.5px;
+      border-top: 1px solid rgba(198, 159, 102, 0.25);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #fff;
+    }
+
+    footer a { color: var(--gold-light); text-decoration: none; }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: rgba(28, 21, 19, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(198, 159, 102, 0.35);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sticky-bar a {
+      flex: 1;
+      max-width: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .sticky-ig {
+      background: linear-gradient(135deg, #d4b17f, #a67f4c);
+      color: #191614;
+    }
+
+    .sticky-tabelog {
+      background: var(--tabelog);
+      color: #fff;
+    }
+
+    @media (max-width: 780px) {
+      .container { padding: 0 14px; }
+      .nav-wrap { height: 52px; }
+      .brand-main { font-size: 15.5px; letter-spacing: 0.06em; }
+      .nav-cta { font-size: 10px; padding: 5px 8px; }
+      .hero-grid, .access-grid { grid-template-columns: 1fr; gap: 22px; }
+      .hero { padding: 24px 0 44px; }
+      .hero h1 { font-size: 18px; line-height: 1.45; }
+      .hero p { font-size: 12px; line-height: 1.65; margin-bottom: 16px; }
+      .hero-img { height: 220px; }
+      .gallery-grid { grid-template-columns: 1fr; gap: 12px; }
+      .gallery-item { aspect-ratio: 16 / 10; }
+      nav, .brand-sub { display: none; }
+      section { padding: 42px 0; }
+      .section-head { margin-bottom: 22px; }
+      .section-head h2 { font-size: 17.5px; }
+      .menu-wrap { padding: 16px 14px; }
+      .menu-row { flex-direction: column; gap: 3px; padding: 11px 0; }
+      .menu-title { font-size: 13.5px; }
+      .menu-sub { font-size: 11px; }
+      .menu-price { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    ※飲食店・ビストロ・居酒屋向け制作デモ（Instagram・食べログ等の予約リンク対応）
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-main">BISTRO TORCH</span>
+        <span class="brand-sub">DINING &amp; BAR SAMPLE</span>
+      </a>
+      <div class="nav-right">
+        <nav>
+          <a href="#concept">CONCEPT</a>
+          <a href="#gallery">DISH &amp; DRINK</a>
+          <a href="#menu">MENU</a>
+          <a href="#access">ACCESS</a>
+        </nav>
+        <a href="#access" class="nav-cta">ご予約</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-label en">CASUAL BISTRO &amp; DINING</span>
+        <h1>香ばしい炭焼きと旬の一皿を、<br>気心知れた仲間と気軽に味わう。</h1>
+        <p>
+          素材を活かした丁寧な料理と厳選したお酒をご用意しています。お仕事帰りの一杯から記念日やご友人との食事まで、肩肘張らずにお過ごしください。
+        </p>
+        <div class="hero-actions">
+          <a href="#access" class="btn btn-gold">Instagramで予約</a>
+          <a href="#access" class="btn btn-tabelog">食べログ・WEB予約</a>
+          <a href="#menu" class="btn btn-ghost">メニューを見る</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-img-frame">
+          <img class="hero-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80" alt="ビストロ・ダイニングイメージ" />
+        </div>
+        <div class="hero-badge">
+          <strong>ディナー＆お酒営業｜お一人様・貸切相談可</strong>
+          <span>炭焼きグリル・季節の前菜・グラスワイン＆厳選日本酒</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concept" class="concept-band">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">CONCEPT</span>
+        <h2>選ばれる3つのこだわり</h2>
+        <div class="line"></div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-num">01 / CHARCOAL &amp; GRILL</div>
+          <h3>火入れと香りにこだわるメイン料理</h3>
+          <p>旬のお肉や魚介を最適な火加減で仕上げ、素材の旨味を引き出した食べ応えのある一皿をご提供します。</p>
+        </div>
+        <div class="card">
+          <div class="card-num">02 / WINE &amp; SAKE</div>
+          <h3>料理に合わせて選べるお酒のラインナップ</h3>
+          <p>グラスワインや日本酒、ハイボールなど、最初の一杯から食後まで楽しめるドリンクを取り揃えています。</p>
+        </div>
+        <div class="card">
+          <div class="card-num">03 / WARM SPACE</div>
+          <h3>お一人でもグループでも使いやすい空間</h3>
+          <p>カウンターでのサク飲みからテーブルでのゆっくりしたお食事まで、シーンに合わせてご利用いただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">DISH &amp; DRINK</span>
+        <h2>お料理・お酒・店内イメージ</h2>
+        <div class="line"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="メイン肉料理イメージ" />
+          <div class="gallery-caption">01. じっくり火入れした香ばしいメイングリル料理</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=800&q=80" alt="前菜・タパス盛り合わせイメージ" />
+          <div class="gallery-caption">02. お酒が進む季節の前菜・アラカルト各種</div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80" alt="ワイン・ドリンクイメージ" />
+          <div class="gallery-caption">03. お料理に合わせて楽しめる厳選ワイン・銘酒</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu-band">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">MENU &amp; COURSE</span>
+        <h2>メニュー例（サンプル）</h2>
+        <div class="line"></div>
+      </div>
+      <div class="menu-wrap">
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">お肉・旬食材の炭焼きグリル盛り合わせ<span class="menu-badge">看板メニュー</span></div>
+            <div class="menu-sub">香ばしく焼き上げたディナーのメイン料理（2〜3名様シェア可）</div>
+          </div>
+          <div class="menu-price">¥1,800〜</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">季節の前菜・おつまみ5種盛り</div>
+            <div class="menu-sub">まずは一杯と一緒に楽しみたい彩り豊かな前菜プレート</div>
+          </div>
+          <div class="menu-price">¥1,100〜</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">シェフおまかせディナーコース</div>
+            <div class="menu-sub">前菜からメイン・〆まで楽しめる満足コース（飲み放題相談可）</div>
+          </div>
+          <div class="menu-price">¥4,000〜</div>
+        </div>
+        <div class="menu-row">
+          <div>
+            <div class="menu-title">グラスワイン・厳選日本酒・各種ドリンク</div>
+            <div class="menu-sub">お料理に合わせてご提案する各種アルコール＆ソフトドリンク</div>
+          </div>
+          <div class="menu-price">¥650〜</div>
+        </div>
+
+        <div class="menu-footer">
+          <span class="menu-note">※貴店の実際のメニュー・写真・営業案内・Instagram予約導線にすべて差し替え可能です。</span>
+          <div class="menu-cta-group">
+            <a href="#access" class="btn btn-primary btn-sm">InstagramのDMで予約</a>
+            <a href="#access" class="btn btn-tabelog btn-sm">食べログで空き状況を見る</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access">
+    <div class="container">
+      <div class="section-head">
+        <span class="en">SHOP INFO &amp; ACCESS</span>
+        <h2>店舗情報・アクセス</h2>
+        <div class="line"></div>
+      </div>
+      <div class="access-grid">
+        <div class="info-card">
+          <h3>店舗概要</h3>
+          <dl>
+            <dt>店名</dt>
+            <dd>BISTRO TORCH（貴店名が入ります）</dd>
+            <dt>住所</dt>
+            <dd>○○県○○市○○1-2-3（○○駅より徒歩3分）</dd>
+            <dt>営業時間</dt>
+            <dd>17:30〜23:00（日曜定休／ご予約・最新情報はInstagramにてご案内）</dd>
+            <dt>ご予約方法</dt>
+            <dd>公式InstagramのDM / 食べログ・お電話にて受付</dd>
+          </dl>
+        </div>
+
+        <div class="info-card">
+          <h3>アクセスマップ</h3>
+          <iframe class="map-frame" src="https://maps.google.com/maps?q=東京駅&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" title="アクセスマップ"></iframe>
+          <div class="menu-cta-group">
+            
